@@ -185,8 +185,16 @@ function dramaOf(raw) {
   }
   const typeName = txt(raw.type_name, 60);
   if (typeName) item.typeName = typeName;
-  const node = txt(raw.vod_douban_score || raw.vod_score, 8);
-  if (/^\d{1,2}(\.\d)?$/.test(node)) item.score = node;
+  // MacCMS 没豆瓣分时给的是字符串 "0.0"，用 `||` 兜底会把真实 vod_score 挡掉；
+  // 另外部分站的 vod_score 是 1~10 的整数热度，不是评分，只认带非零小数的值。
+  const douban = parseFloat(txt(raw.vod_douban_score, 8));
+  const vote = txt(raw.vod_score, 8);
+  const score = isFinite(douban) && douban > 0 && douban <= 10
+    ? String(douban)
+    : /^\d{1,2}\.[1-9]$/.test(vote)
+      ? vote
+      : "";
+  if (score) item.score = score;
   const online = txt(raw.vod_pubdate || raw.vod_time, 40);
   if (online) item.onlineDate = online;
   const tags = [];

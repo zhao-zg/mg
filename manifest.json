@@ -1,7 +1,7 @@
 {
   "id": "mg",
   "name": "MG资源",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MG资源：MacCMS 采集接口，m3u8 线路，分类、搜索、详情与播放。",
   "runtime": "js",
   "api": 1,
